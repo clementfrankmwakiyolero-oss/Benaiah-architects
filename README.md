@@ -1,2 +1,0 @@
-# Benaiah
-jewellery website
