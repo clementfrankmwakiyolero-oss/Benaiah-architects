@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { MapPin, Phone, Mail, Instagram, Facebook, MessageCircle, Send } from 'lucide-react'
+import { contactDetails, contactLinks } from '@/lib/site'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -64,7 +65,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Location</h3>
-                  <p className="text-gray-600">Gateway Mall, Area 47<br />Lilongwe, Malawi</p>
+                  <p className="text-gray-600">{contactDetails.address}</p>
                 </div>
               </div>
 
@@ -74,7 +75,9 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Phone</h3>
-                  <p className="text-gray-600">+265 99x xxx xxx</p>
+                  <a href={contactLinks.phone} className="text-gray-600 hover:text-teal-700">
+                    {contactDetails.phone}
+                  </a>
                 </div>
               </div>
 
@@ -84,7 +87,9 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Email</h3>
-                  <p className="text-gray-600">benaiahjewelryarchitects@gmail.com</p>
+                  <a href={contactLinks.email} className="text-gray-600 hover:text-teal-700 break-all">
+                    {contactDetails.email}
+                  </a>
                 </div>
               </div>
             </div>
@@ -92,19 +97,24 @@ export default function ContactPage() {
             <div className="mt-8 pt-8 border-t">
               <h3 className="font-semibold mb-4">Follow Us</h3>
               <div className="flex gap-4">
-                <a href="#" className="w-10 h-10 bg-teal-700 rounded-full flex items-center justify-center text-white hover:bg-teal-800 transition">
+                <a href={contactDetails.instagramUrl || '#'} className="w-10 h-10 bg-teal-700 rounded-full flex items-center justify-center text-white hover:bg-teal-800 transition">
                   <Instagram className="h-5 w-5" />
                 </a>
-                <a href="#" className="w-10 h-10 bg-teal-700 rounded-full flex items-center justify-center text-white hover:bg-teal-800 transition">
+                <a href={contactDetails.facebookUrl || '#'} className="w-10 h-10 bg-teal-700 rounded-full flex items-center justify-center text-white hover:bg-teal-800 transition">
                   <Facebook className="h-5 w-5" />
                 </a>
               </div>
             </div>
 
-            <button className="mt-8 w-full bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition flex items-center justify-center gap-2">
+            <a
+              href={contactLinks.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 w-full bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition flex items-center justify-center gap-2"
+            >
               <MessageCircle className="h-5 w-5" />
               Chat on WhatsApp
-            </button>
+            </a>
           </div>
 
           {/* Contact Form */}

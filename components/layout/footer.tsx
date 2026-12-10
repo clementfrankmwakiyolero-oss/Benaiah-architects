@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Mail, Phone, MapPin, Instagram, Facebook, MessageCircle } from 'lucide-react'
+import { contactDetails, contactLinks } from '@/lib/site'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -14,13 +15,13 @@ export default function Footer() {
               We design, craft and teach. Visit our store at Gateway Mall or join a workshop led by experienced artisans. Crafted with care in Malawi.
             </p>
             <div className="flex gap-4 mt-6">
-              <a href="#" className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center hover:bg-gold-500 transition" aria-label="Instagram">
+              <a href={contactDetails.instagramUrl || '#'} className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center hover:bg-gold-500 transition" aria-label="Instagram">
                 <Instagram className="h-5 w-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center hover:bg-gold-500 transition" aria-label="Facebook">
+              <a href={contactDetails.facebookUrl || '#'} className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center hover:bg-gold-500 transition" aria-label="Facebook">
                 <Facebook className="h-5 w-5" />
               </a>
-              <a href="https://wa.me/2659xxxxxxx" className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center hover:bg-green-500 transition" aria-label="WhatsApp">
+              <a href={contactLinks.whatsapp} target="_blank" rel="noreferrer" className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center hover:bg-green-500 transition" aria-label="WhatsApp">
                 <MessageCircle className="h-5 w-5" />
               </a>
             </div>
@@ -53,15 +54,15 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-gold-400" />
-                <span className="text-teal-100">Gateway Mall, Lilongwe, Malawi</span>
+                <span className="text-teal-100">{contactDetails.address}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gold-400" />
-                <span className="text-teal-100">+265 1 234 567</span>
+                <a href={contactLinks.phone} className="text-teal-100 hover:text-white transition">{contactDetails.phone}</a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-gold-400" />
-                <span className="text-teal-100">support@benaiahjewelry.com</span>
+                <a href={contactLinks.email} className="text-teal-100 hover:text-white transition break-all">{contactDetails.email}</a>
               </li>
             </ul>
           </div>

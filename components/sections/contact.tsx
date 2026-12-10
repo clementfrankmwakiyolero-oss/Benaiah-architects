@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react'
+import { contactDetails, contactLinks } from '@/lib/site'
 
 export default function Contact() {
   return (
@@ -12,11 +13,11 @@ export default function Contact() {
             Ask us about custom designs, jewelry care, or our workshops. Our team will be happy to help.
           </p>
           <div className="mt-6 flex flex-col gap-3 text-sm text-teal-50 sm:flex-row sm:gap-6">
-            <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" />Gateway Mall, Lilongwe</span>
-            <a className="inline-flex items-center gap-2 hover:text-white" href="tel:+2651234567">
-              <Phone className="h-4 w-4" />+265 1 234 567
+            <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" />{contactDetails.address}</span>
+            <a className="inline-flex items-center gap-2 hover:text-white" href={contactLinks.phone}>
+              <Phone className="h-4 w-4" />{contactDetails.phone}
             </a>
-            <a className="inline-flex items-center gap-2 hover:text-white" href="mailto:benaiahjewelryarchitects@gmail.com">
+            <a className="inline-flex items-center gap-2 hover:text-white" href={contactLinks.email}>
               <Mail className="h-4 w-4" />Email our team
             </a>
           </div>

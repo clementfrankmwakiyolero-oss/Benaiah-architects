@@ -1,4 +1,5 @@
 import { Mail } from 'lucide-react'
+import { contactLinks } from '@/lib/site'
 
 export default function Newsletter() {
   return (
@@ -12,7 +13,7 @@ export default function Newsletter() {
           Get in touch to hear about new collections, custom designs, and upcoming workshops.
         </p>
         <a
-          href="mailto:benaiahjewelryarchitects@gmail.com?subject=Newsletter%20subscription"
+          href={`${contactLinks.email}?subject=Newsletter%20subscription`}
           className="mt-6 inline-flex rounded-full bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800"
         >
           Request email updates
