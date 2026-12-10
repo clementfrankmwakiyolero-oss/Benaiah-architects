@@ -1,18 +1,27 @@
 'use client'
 
-import { useState } from 'react'
-import { signIn } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { signIn, getSession } from 'next-auth/react'
 import Link from 'next/link'
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react'
 
 export default function LoginPage() {
-  const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [callbackUrl, setCallbackUrl] = useState('')
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('registered') === 'true') {
+      setNotice('Account created. Sign in to continue.')
+    }
+    const next = params.get('callbackUrl')
+    if (next && next.startsWith('/')) setCallbackUrl(next)
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -29,8 +38,10 @@ export default function LoginPage() {
       if (result?.error) {
         setError('Invalid email or password')
       } else {
-        router.push('/')
-        router.refresh()
+        const session = await getSession()
+        const home = session?.user?.role === 'ADMIN' ? '/admin' : '/'
+        // A full load makes sure the new session cookie is used on every page.
+        window.location.assign(callbackUrl || home)
       }
     } catch (error) {
       setError('An error occurred. Please try again.')
@@ -55,6 +66,12 @@ export default function LoginPage() {
         </div>
 
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+          {notice && (
+            <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm">
+              {notice}
+            </div>
+          )}
+
           {error && (
             <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm">
               {error}

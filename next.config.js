@@ -2,7 +2,11 @@
 const nextConfig = {
   experimental: {
     serverActions: {
-      allowedOrigins: ['localhost:3000'],
+      // Comma-separated extra hosts, e.g. a preview proxy or your live domain.
+      allowedOrigins: [
+        'localhost:3000',
+        ...(process.env.ALLOWED_ORIGINS?.split(',').map((host) => host.trim()).filter(Boolean) ?? []),
+      ],
     },
   },
   images: {

@@ -8,21 +8,21 @@ import { Button } from '@/components/ui/button'
 
 const slides = [
   {
-    image: '/images/hero-1.jpg',
+    image: '/images/home.jpg',
     title: 'Bright & Shiny — Timeless Jewelry',
     description: 'Handcrafted pieces and custom design sessions. Discover new arrivals and signature collections.',
     cta: 'Shop Now',
     link: '/products',
   },
   {
-    image: '/images/hero-2.jpg',
+    image: '/images/home2.jpg',
     title: 'Statement Earrings',
     description: 'Curated selection of premium earrings — shop the collection.',
     cta: 'Shop Earrings',
     link: '/products?cat=earrings',
   },
   {
-    image: '/images/hero-3.jpg',
+    image: '/images/img.jpeg',
     title: 'Workshops & Training',
     description: 'Join our hands-on jewelry-making classes. Limited seats — reserve your spot.',
     cta: 'Reserve',

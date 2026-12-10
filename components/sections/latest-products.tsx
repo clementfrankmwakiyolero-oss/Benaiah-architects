@@ -7,14 +7,14 @@ import { Badge } from '@/components/ui/badge'
 import { formatPrice } from '@/lib/utils'
 
 const products = [
-  { id: 1, name: 'Single-layer circular bar bracelet', price: 295, oldPrice: 390, badge: 'Sale', image: '/images/products/1.jpg', category: 'Bracelets' },
-  { id: 2, name: 'Ball dangle earrings, model 647', price: 295, image: '/images/products/2.jpg', category: 'Earrings' },
-  { id: 3, name: 'Ball dangle earrings, model 647', price: 295, image: '/images/products/3.jpg', category: 'Earrings' },
-  { id: 4, name: 'Gemstone ring', price: 295, badge: 'New', image: '/images/products/4.jpg', category: 'Rings' },
-  { id: 5, name: 'Gold stack bracelet', price: 295, image: '/images/products/5.jpg', category: 'Bracelets' },
-  { id: 6, name: 'Heart pendant necklace', price: 295, badge: 'Sale', image: '/images/products/6.jpg', category: 'Necklaces' },
-  { id: 7, name: 'Star charm necklace', price: 295, image: '/images/products/7.jpg', category: 'Necklaces' },
-  { id: 8, name: 'Pearl & gold ring', price: 295, image: '/images/products/8.jpg', category: 'Rings' },
+  { id: 1, name: 'Single-layer circular bar bracelet', price: 295, oldPrice: 390, badge: 'Sale', image: '/images/1.png', category: 'Bracelets' },
+  { id: 2, name: 'Ball dangle earrings, model 647', price: 295, image: '/images/earling.png', category: 'Earrings' },
+  { id: 3, name: 'Ball dangle earrings, model 647', price: 295, image: '/images/3.png', category: 'Earrings' },
+  { id: 4, name: 'Gemstone ring', price: 295, badge: 'New', image: '/images/ring.png', category: 'Rings' },
+  { id: 5, name: 'Gold stack bracelet', price: 295, image: '/images/bracelets.png', category: 'Bracelets' },
+  { id: 6, name: 'Heart pendant necklace', price: 295, badge: 'Sale', image: '/images/nicklace.png', category: 'Necklaces' },
+  { id: 7, name: 'Star charm necklace', price: 295, image: '/images/6.png', category: 'Necklaces' },
+  { id: 8, name: 'Pearl & gold ring', price: 295, image: '/images/7.png', category: 'Rings' },
 ]
 
 export default function LatestProducts() {

@@ -13,3 +13,7 @@ npm-debug.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+# local development database
+.pgdata/
+# local test screenshots
+shots/
