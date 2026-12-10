@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Gem, Users, Award, MapPin } from 'lucide-react'
 
 export default function AboutPage() {
@@ -55,8 +56,13 @@ export default function AboutPage() {
           <h2 className="text-3xl font-bold text-center mb-12">Meet Our Founders</h2>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="bg-gray-50 rounded-2xl p-8 text-center">
-              <div className="w-32 h-32 bg-teal-700 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-bold">
-                AD
+              <div className="w-32 h-32 mx-auto mb-6 relative">
+                <Image
+                  src="/Alexander Disman.png"
+                  alt="Alexander Disman"
+                  fill
+                  className="rounded-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold mb-2">Alexander Disman</h3>
               <p className="text-gold-600 font-medium mb-4">Jewelry Designer, Maker & Gemstone Cutter</p>
@@ -65,8 +71,13 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="bg-gray-50 rounded-2xl p-8 text-center">
-              <div className="w-32 h-32 bg-teal-700 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-bold">
-                JM
+              <div className="w-32 h-32 mx-auto mb-6 relative">
+                <Image
+                  src="/James Mwambananji.png"
+                  alt="James Mwambananji"
+                  fill
+                  className="rounded-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold mb-2">James Mwambananji</h3>
               <p className="text-gold-600 font-medium mb-4">Geologist & Mining Expert</p>
