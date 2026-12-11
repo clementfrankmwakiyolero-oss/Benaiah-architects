@@ -58,7 +58,7 @@ export default function AboutPage() {
             <div className="bg-gray-50 rounded-2xl p-8 text-center">
               <div className="w-32 h-32 mx-auto mb-6 relative">
                 <Image
-                  src="/Alexander Disman.png"
+                  src="/images/Alexander Disman.png"
                   alt="Alexander Disman"
                   fill
                   className="rounded-full object-cover"
@@ -73,7 +73,7 @@ export default function AboutPage() {
             <div className="bg-gray-50 rounded-2xl p-8 text-center">
               <div className="w-32 h-32 mx-auto mb-6 relative">
                 <Image
-                  src="/James Mwambananji.png"
+                  src="/images/James Mwambananji.png"
                   alt="James Mwambananji"
                   fill
                   className="rounded-full object-cover"
