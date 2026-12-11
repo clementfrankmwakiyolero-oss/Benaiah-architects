@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Search, ShoppingCart, User, Menu, X, Sun, Moon } from 'lucide-react'
+import { Search, ShoppingCart, User, Menu, X, Sun, Moon, Gem } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useTheme } from 'next-themes'
 import { useSession } from 'next-auth/react'
 import { Button } from '@/components/ui/button'
@@ -13,6 +14,7 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const [logoError, setLogoError] = useState(false)
   const { count } = useCart()
   const { data: session } = useSession()
 
@@ -40,8 +42,24 @@ export default function Header() {
     <header className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md' : 'bg-transparent'}`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
-          <Link href="/" className="text-2xl font-bold text-teal-700 hover:text-teal-800 transition">
-            Benaiah Jewelry
+          <Link href="/" aria-label="Benaiah Jewelry — Home" className="flex items-center">
+            {!logoError ? (
+              <Image
+                src="/images/Benaiah Jewelry Architects .png"
+                alt="Benaiah Jewelry"
+                width={300}
+                height={73}
+                priority
+                className="h-14 w-auto"
+                onError={() => setLogoError(true)}
+              />
+            ) : (
+              // Fallback if the logo file is missing: gem icon + wordmark
+              <span className="flex items-center gap-2">
+                <Gem className="h-7 w-7 text-teal-700" />
+                <span className="text-xl font-bold text-teal-700">Benaiah Jewelry</span>
+              </span>
+            )}
           </Link>
 
           <div className="hidden md:flex items-center flex-1 max-w-md mx-8">

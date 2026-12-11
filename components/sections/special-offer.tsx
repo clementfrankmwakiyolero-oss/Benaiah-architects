@@ -82,7 +82,7 @@ export default function SpecialOffer() {
               className="relative z-10"
             >
               <img
-                src="/images/special-offer.jpg"
+                src="/images/earling.png"
                 alt="Special Offer - Leaf Bracelet"
                 className="rounded-2xl w-full h-80 object-cover shadow-2xl"
               />

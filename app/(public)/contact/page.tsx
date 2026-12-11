@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { MapPin, Phone, Mail, Instagram, Facebook, MessageCircle, Send } from 'lucide-react'
-import { contactDetails, contactLinks } from '@/lib/site'
+import { MapPin, Phone, Mail, Send } from 'lucide-react'
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -57,7 +57,7 @@ export default function ContactPage() {
           {/* Contact Info */}
           <div className="bg-white p-8 rounded-2xl shadow-sm">
             <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
-            
+
             <div className="space-y-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-teal-700/10 rounded-full flex items-center justify-center flex-shrink-0">
@@ -65,7 +65,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Location</h3>
-                  <p className="text-gray-600">{contactDetails.address}</p>
+                  <p className="text-gray-600">Gateway Mall, Area 47<br />Lilongwe, Malawi</p>
                 </div>
               </div>
 
@@ -75,9 +75,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Phone</h3>
-                  <a href={contactLinks.phone} className="text-gray-600 hover:text-teal-700">
-                    {contactDetails.phone}
-                  </a>
+                  <p className="text-gray-600">+265 99x xxx xxx</p>
                 </div>
               </div>
 
@@ -87,9 +85,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Email</h3>
-                  <a href={contactLinks.email} className="text-gray-600 hover:text-teal-700 break-all">
-                    {contactDetails.email}
-                  </a>
+                  <p className="text-gray-600">benaiahjewelryarchitects@gmail.com</p>
                 </div>
               </div>
             </div>
@@ -97,22 +93,43 @@ export default function ContactPage() {
             <div className="mt-8 pt-8 border-t">
               <h3 className="font-semibold mb-4">Follow Us</h3>
               <div className="flex gap-4">
-                <a href={contactDetails.instagramUrl || '#'} className="w-10 h-10 bg-teal-700 rounded-full flex items-center justify-center text-white hover:bg-teal-800 transition">
-                  <Instagram className="h-5 w-5" />
+                {/* Instagram — official gradient */}
+                <a
+                  href="https://instagram.com/yourhandle"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-white transition hover:opacity-90 hover:scale-110"
+                  style={{
+                    background:
+                      'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
+                  }}
+                >
+                  <FaInstagram className="h-5 w-5" />
                 </a>
-                <a href={contactDetails.facebookUrl || '#'} className="w-10 h-10 bg-teal-700 rounded-full flex items-center justify-center text-white hover:bg-teal-800 transition">
-                  <Facebook className="h-5 w-5" />
+                {/* Facebook — official blue */}
+                <a
+                  href="https://facebook.com/yourpage"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-white transition hover:opacity-90 hover:scale-110"
+                  style={{ backgroundColor: '#1877F2' }}
+                >
+                  <FaFacebookF className="h-5 w-5" />
                 </a>
               </div>
             </div>
 
+            {/* WhatsApp — official brand green */}
             <a
-              href={contactLinks.whatsapp}
+              href="https://wa.me/265993739397"
               target="_blank"
-              rel="noreferrer"
-              className="mt-8 w-full bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition flex items-center justify-center gap-2"
+              rel="noopener noreferrer"
+              className="mt-8 w-full text-white py-3 rounded-xl font-semibold transition hover:opacity-90 flex items-center justify-center gap-2"
+              style={{ backgroundColor: '#25D366' }}
             >
-              <MessageCircle className="h-5 w-5" />
+              <FaWhatsapp className="h-5 w-5" />
               Chat on WhatsApp
             </a>
           </div>
