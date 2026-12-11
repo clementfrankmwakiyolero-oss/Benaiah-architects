@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth'
 import { Calendar, MessageSquare, Phone } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { authOptions } from '@/lib/auth'
+import SignOutButton from '@/components/auth/sign-out-button'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,12 +45,15 @@ export default async function AccountPage() {
       <section className="container mx-auto px-4 py-12">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold">Your messages</h2>
-          <Link
-            href="/contact"
-            className="inline-flex bg-teal-700 text-white px-6 py-2 rounded-full font-semibold hover:bg-teal-800 transition"
-          >
-            Send a message
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex bg-teal-700 text-white px-6 py-2 rounded-full font-semibold hover:bg-teal-800 transition"
+            >
+              Send a message
+            </Link>
+            <SignOutButton className="inline-flex items-center gap-2 border border-gray-300 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-white transition" />
+          </div>
         </div>
 
         {inquiries.length === 0 ? (

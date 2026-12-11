@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
-import { LayoutDashboard, MessageSquare, Package, LogOut, ExternalLink } from 'lucide-react'
+import { LayoutDashboard, MessageSquare, Package, ExternalLink } from 'lucide-react'
 import { authOptions } from '@/lib/auth'
+import SignOutButton from '@/components/auth/sign-out-button'
 
 const links = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -46,9 +47,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link href="/" className="inline-flex items-center gap-1 text-gray-600 hover:text-teal-700">
               <ExternalLink className="h-4 w-4" /> Store
             </Link>
-            <Link href="/api/auth/signout" className="inline-flex items-center gap-1 text-gray-600 hover:text-red-600">
-              <LogOut className="h-4 w-4" /> Sign out
-            </Link>
+            <SignOutButton className="inline-flex items-center gap-1 text-gray-600 hover:text-red-600" />
           </div>
         </div>
       </div>
